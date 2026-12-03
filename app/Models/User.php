@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 // Sengaja TIDAK memasukkan 'role', 'address', dan 'phone' di sini.
 // Role tidak boleh diisi dari input pengguna (mass assignment).
@@ -30,6 +31,15 @@ class User extends Authenticatable
     public function isMerchant(): bool
     {
         return $this->role === self::ROLE_MERCHANT;
+    }
+        public function products(): HasMany
+    {
+        return $this->hasMany(Product::class);
+    }
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
     }
 
     /**
