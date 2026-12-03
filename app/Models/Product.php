@@ -77,4 +77,43 @@ class Product extends Model
             return (int) round((($normal - (float) $this->surplus_price) / $normal) * 100);
         });
     }
+    
+    /**
+     * Apakah produk boleh dipesan saat ini.
+     */
+    public function isAvailable(): bool
+    {
+        return $this->status === self::STATUS_ACTIVE
+            && $this->stock > 0
+            && $this->pickup_deadline->isFuture();
+    }
+
+    public static function rupiah(string|int|float $amount): string
+    {
+        return 'Rp'.number_format((float) $amount, 0, ',', '.');
+    }
+
+    protected function normalPriceFormatted(): Attribute
+    {
+        return Attribute::get(fn () => self::rupiah($this->normal_price));
+    }
+
+    protected function surplusPriceFormatted(): Attribute
+    {
+        return Attribute::get(fn () => self::rupiah($this->surplus_price));
+    }
+
+    protected function pickupDeadlineLabel(): Attribute
+    {
+        return Attribute::get(fn () => $this->pickup_deadline
+            ->locale('id')
+            ->translatedFormat('j M Y, H:i').' WIB');
+    }
+
+    protected function pickupDeadlineDiff(): Attribute
+    {
+        return Attribute::get(fn () => $this->pickup_deadline
+            ->locale('id')
+            ->diffForHumans());
+    }
 }

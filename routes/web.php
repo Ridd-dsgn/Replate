@@ -4,11 +4,13 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CatalogController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Customer\OrderController;
 
 Route::redirect('/', '/products')->name('home');
 
 Route::get('/products', [CatalogController::class, 'index'])->name('products.index');
 Route::get('/products/{product}', [CatalogController::class, 'show'])->name('products.show');
+Route::post('/orders', [OrderController::class, 'store'])->middleware('auth')->name('orders.store');
 
 Route::middleware('guest')->group(function () {
     Route::get('/register', [RegisterController::class, 'create'])->name('register');
