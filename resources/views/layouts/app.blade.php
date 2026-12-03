@@ -13,7 +13,7 @@
 <body class="min-h-screen bg-stone-50 font-sans text-stone-800 antialiased">
     <header class="border-b border-stone-200 bg-white">
         <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-            <a href="{{ route('home') }}" class="flex items-center gap-2 text-lg font-semibold tracking-tight text-emerald-800">
+            <a href="{{ auth()->check() && auth()->user()->role === 'merchant' ? route('merchant.dashboard') : route('home') }}" ...>
                 <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-600"></span>
                 Replate
             </a>
@@ -27,6 +27,7 @@
                 @endauth
                  @auth
                     @if (auth()->user()->role === 'merchant')
+                        <a href="{{ route('merchant.dashboard') }}" class="rounded-lg px-3 py-2 font-medium text-stone-600 hover:bg-stone-100">Dashboard</a>
                         <a href="{{ route('merchant.orders.index') }}" class="rounded-lg px-3 py-2 font-medium text-stone-600 hover:bg-stone-100">Pesanan Masuk</a>
                         <a href="{{ route('merchant.products.index') }}" class="rounded-lg px-3 py-2 font-medium text-stone-600 hover:bg-stone-100">Produk Saya</a>
                     @endif
