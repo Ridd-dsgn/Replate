@@ -20,9 +20,14 @@
 
             <div class="flex items-center gap-3 text-sm">
                 <a href="{{ route('products.index') }}" class="rounded-lg px-3 py-2 font-medium text-stone-600 hover:bg-stone-100">Katalog</a>
-                                @auth
+                @auth
                     @if (auth()->user()->isCustomer())
                         <a href="{{ route('customer.orders.index') }}" class="rounded-lg px-3 py-2 font-medium text-stone-600 hover:bg-stone-100">Pesanan Saya</a>
+                    @endif
+                @endauth
+                 @auth
+                    @if (auth()->user()->role === 'merchant')
+                        <a href="{{ route('merchant.orders.index') }}" class="rounded-lg px-3 py-2 font-medium text-stone-600 hover:bg-stone-100">Pesanan Masuk</a>
                     @endif
                 @endauth
                 @auth
