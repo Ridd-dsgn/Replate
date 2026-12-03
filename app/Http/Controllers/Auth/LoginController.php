@@ -31,7 +31,12 @@ class LoginController extends Controller
         // Cegah session fixation.
         $request->session()->regenerate();
 
-        return redirect()->intended(route('home'));
+        // Merchant ke dashboard-nya, customer ke beranda.
+        $default = $request->user()->isMerchant()
+            ? route('merchant.dashboard')
+            : route('home');
+
+        return redirect()->intended($default);
     }
 
     public function destroy(Request $request): RedirectResponse
