@@ -10,12 +10,27 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+// Sengaja TIDAK memasukkan 'role', 'address', dan 'phone' di sini.
+// Role tidak boleh diisi dari input pengguna (mass assignment).
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    public const ROLE_CUSTOMER = 'customer';
+    public const ROLE_MERCHANT = 'merchant';
+
+    public function isCustomer(): bool
+    {
+        return $this->role === self::ROLE_CUSTOMER;
+    }
+
+    public function isMerchant(): bool
+    {
+        return $this->role === self::ROLE_MERCHANT;
+    }
 
     /**
      * Get the attributes that should be cast.
