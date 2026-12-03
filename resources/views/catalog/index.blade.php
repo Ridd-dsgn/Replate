@@ -3,9 +3,11 @@
 @section('title', 'Katalog')
 
 @section('content')
-    <div class="mb-8">
-        <h1 class="text-3xl font-semibold tracking-tight text-stone-900">Katalog makanan surplus</h1>
-        <p class="mt-1 text-stone-500">Makanan layak konsumsi dengan harga lebih hemat. Ambil langsung di lokasi merchant.</p>
+    <x-hero />
+
+    <div class="mb-6">
+        <h2 class="text-2xl font-semibold tracking-tight text-stone-900">Produk surplus tersedia</h2>
+        <p class="mt-1 text-sm text-stone-500">Makanan layak konsumsi dengan harga lebih hemat. Ambil langsung di lokasi merchant.</p>
     </div>
 
     <div class="mb-6 flex flex-wrap gap-2">
