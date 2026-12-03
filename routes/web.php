@@ -6,6 +6,7 @@ use App\Http\Controllers\CatalogController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Customer\OrderController;
 use App\Http\Controllers\Merchant\OrderController as MerchantOrderController;
+use App\Http\Controllers\Merchant\ProductController as MerchantProductController;
 
 Route::redirect('/', '/products')->name('home');
 
@@ -37,4 +38,5 @@ Route::middleware(['auth', 'role:merchant'])
         Route::view('/dashboard', 'merchant.dashboard')->name('dashboard');
         Route::get('/orders', [MerchantOrderController::class, 'index'])->name('orders.index');
         Route::patch('/orders/{order}/status', [MerchantOrderController::class, 'updateStatus'])->name('orders.status');
+        Route::resource('products', MerchantProductController::class)->except(['show']);
     });

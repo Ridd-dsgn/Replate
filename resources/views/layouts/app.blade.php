@@ -28,6 +28,7 @@
                  @auth
                     @if (auth()->user()->role === 'merchant')
                         <a href="{{ route('merchant.orders.index') }}" class="rounded-lg px-3 py-2 font-medium text-stone-600 hover:bg-stone-100">Pesanan Masuk</a>
+                        <a href="{{ route('merchant.products.index') }}" class="rounded-lg px-3 py-2 font-medium text-stone-600 hover:bg-stone-100">Produk Saya</a>
                     @endif
                 @endauth
                 @auth
