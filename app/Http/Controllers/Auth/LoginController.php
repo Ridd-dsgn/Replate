@@ -34,7 +34,7 @@ class LoginController extends Controller
         // Merchant ke dashboard-nya, customer ke beranda.
         $default = $request->user()->isMerchant()
             ? route('merchant.dashboard')
-            : route('home');
+            : route('products.index');
 
         return redirect()->intended($default);
     }

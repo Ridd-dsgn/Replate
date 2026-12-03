@@ -21,7 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // diarahkan sesuai role-nya.
         $middleware->redirectUsersTo(fn (Request $request) => $request->user()?->isMerchant()
             ? route('merchant.dashboard')
-            : route('home'));
+            : route('products.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
