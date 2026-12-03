@@ -11,6 +11,10 @@ Route::redirect('/', '/products')->name('home');
 Route::get('/products', [CatalogController::class, 'index'])->name('products.index');
 Route::get('/products/{product}', [CatalogController::class, 'show'])->name('products.show');
 Route::post('/orders', [OrderController::class, 'store'])->middleware('auth')->name('orders.store');
+Route::middleware('auth')->prefix('customer')->name('customer.')->group(function () {
+Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+});
 
 Route::middleware('guest')->group(function () {
     Route::get('/register', [RegisterController::class, 'create'])->name('register');

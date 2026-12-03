@@ -20,6 +20,11 @@
 
             <div class="flex items-center gap-3 text-sm">
                 <a href="{{ route('products.index') }}" class="rounded-lg px-3 py-2 font-medium text-stone-600 hover:bg-stone-100">Katalog</a>
+                                @auth
+                    @if (auth()->user()->isCustomer())
+                        <a href="{{ route('customer.orders.index') }}" class="rounded-lg px-3 py-2 font-medium text-stone-600 hover:bg-stone-100">Pesanan Saya</a>
+                    @endif
+                @endauth
                 @auth
                     <span class="hidden text-stone-500 sm:inline">{{ auth()->user()->name }}</span>
                     <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-600/20">
