@@ -49,7 +49,7 @@ Replate mempertemukan merchant makanan dengan customer untuk menjual dan membeli
 
 **Merchant**
 - Login dan logout (akun disiapkan melalui seeder).
-- CRUD produk miliknya (nama, deskripsi, kategori, harga normal, harga surplus, stok, batas pengambilan, status).
+- CRUD produk miliknya (nama, deskripsi, kategori, harga normal, harga surplus, stok, batas pengambilan, status, foto opsional).
 - Melihat pesanan yang berisi produknya.
 - Mengonfirmasi, membatalkan, dan menyelesaikan pesanan.
 - Dashboard analitik dari data nyata: omzet, pesanan selesai, unit tersalurkan, produk terlaris, dan pesanan terbaru, dengan filter minggu, bulan, dan tahun.
@@ -146,7 +146,13 @@ git --version
 
    Seeder membuat kategori, akun merchant dan customer demo, serta contoh produk.
 
-8. **Build asset dan jalankan server**
+8. **Buat symbolic link untuk foto produk**
+
+   ```bash
+   php artisan storage:link
+   ```
+
+9. **Build asset dan jalankan server**
 
    ```bash
    npm run build
@@ -155,7 +161,7 @@ git --version
 
    Untuk mode pengembangan: `composer run dev`.
 
-9. Buka `http://localhost:8000`.
+10. Buka `http://localhost:8000`.
 
 > **Penting:** jangan commit file `.env`. Repository hanya berisi `.env.example`.
 
@@ -270,7 +276,7 @@ Catatan: karena test berjalan di SQLite, `lockForUpdate()` tidak diuji secara pa
 - Tidak ada role admin; akun merchant dan kategori dibuat lewat seeder.
 - Customer tidak dapat membatalkan pesanan sendiri.
 - Tidak ada job otomatis: pesanan yang melewati batas pengambilan dibatalkan manual oleh merchant.
-- Belum ada upload foto produk; kartu produk menampilkan huruf awal nama produk.
+- Foto produk bersifat opsional (JPG, PNG, WEBP, maks. 2 MB). Produk tanpa foto menampilkan huruf awal nama produk, termasuk produk dari seeder.
 - Dashboard tidak mengklaim berat makanan atau dampak lingkungan; hanya jumlah unit dan pesanan selesai.
 - Tidak ada chat, review, kupon, notifikasi, atau aplikasi mobile.
 
@@ -281,7 +287,6 @@ Catatan: karena test berjalan di SQLite, `lockForUpdate()` tidak diuji secara pa
 | Bayar langsung saat pickup | Integrasi QRIS/payment gateway |
 | Customer mengambil sendiri | Integrasi kurir dan delivery |
 | Katalog sederhana | Peta, lokasi, filter jarak |
-| Tanpa foto produk | Upload foto dengan Laravel Storage |
 | Status pesanan dasar | Tombol batal customer, pembatalan otomatis, notifikasi |
 | Impact berupa jumlah unit | Pengukuran berat dan dampak lingkungan dengan metode tervalidasi |
 | Tanpa panel admin | Panel admin, pendaftaran merchant, manajemen kategori |
