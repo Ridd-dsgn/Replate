@@ -10,6 +10,7 @@ use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProductController extends Controller
@@ -40,7 +41,10 @@ class ProductController extends Controller
     {
         $product = new Product();
         $product->forceFill($this->payload($request) + [
-            'user_id' => $request->user()->id, // pemilik ditetapkan server
+            'user_id' => $request->user()->id,
+            'image' => $request->hasFile('image')
+                ? $request->file('image')->store('products', 'public')
+                : null,
         ])->save();
 
         return redirect()->route('merchant.products.index')
@@ -61,7 +65,21 @@ class ProductController extends Controller
     {
         Gate::authorize('update', $product);
 
-        $product->forceFill($this->payload($request))->save();
+        $attributes = $this->payload($request);
+
+        if ($request->hasFile('image')) {
+            if ($product->image) {
+                Storage::disk('public')->delete($product->image);
+            }
+            $attributes['image'] = $request->file('image')->store('products', 'public');
+        } elseif ($request->boolean('remove_image')) {
+            if ($product->image) {
+                Storage::disk('public')->delete($product->image);
+            }
+            $attributes['image'] = null;
+        }
+
+        $product->forceFill($attributes)->save();
 
         return redirect()->route('merchant.products.index')
             ->with('success', 'Produk "'.$product->name.'" berhasil diperbarui.');
@@ -73,6 +91,10 @@ class ProductController extends Controller
 
         if (OrderItem::query()->where('product_id', $product->id)->exists()) {
             return back()->with('error', 'Produk ini punya riwayat pesanan, jadi tidak bisa dihapus. Ubah statusnya menjadi nonaktif lewat Edit.');
+        }
+
+        if ($product->image) {
+            Storage::disk('public')->delete($product->image);
         }
 
         $product->delete();

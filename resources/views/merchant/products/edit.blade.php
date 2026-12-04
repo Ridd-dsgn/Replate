@@ -9,7 +9,8 @@
         <h1 class="page-title mt-2">Edit produk</h1>
         <p class="page-subtitle">Perbarui informasi, harga, stok, dan status produk.</p>
     </div>
-    <form method="POST" action="{{ route('merchant.products.update', $product) }}" class="panel max-w-3xl p-5 sm:p-8">
+
+    <form method="POST" action="{{ route('merchant.products.update', $product) }}" enctype="multipart/form-data" class="max-w-2xl rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
         @csrf
         @method('PUT')
         @include('merchant.products._form')

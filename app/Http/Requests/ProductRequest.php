@@ -29,6 +29,8 @@ class ProductRequest extends FormRequest
             'stock' => ['required', 'integer', 'min:0'],
             'pickup_deadline' => $deadline,
             'status' => ['required', 'in:active,inactive'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_image' => ['nullable', 'boolean'],
         ];
     }
 

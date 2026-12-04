@@ -1,12 +1,10 @@
 # Replate
 
-Aplikasi web pengelolaan dan penjualan makanan surplus berbasis **Laravel 13**.
+Aplikasi web penjualan makanan surplus berbasis **Laravel 13**.
 
 Replate mempertemukan merchant makanan dengan customer untuk menjual dan membeli produk makanan surplus yang masih layak konsumsi dengan harga lebih rendah. Customer memesan lewat aplikasi, lalu mengambil dan membayar langsung di lokasi merchant (bayar saat pickup).
 
 > Replate bukan aplikasi delivery dan tidak memproses pembayaran online.
-
----
 
 ## Daftar Isi
 
@@ -26,8 +24,6 @@ Replate mempertemukan merchant makanan dengan customer untuk menjual dan membeli
 - [Rencana Pengembangan](#rencana-pengembangan)
 - [Catatan Keamanan Pangan](#catatan-keamanan-pangan)
 
----
-
 ## Latar Belakang
 
 - Merchant berpotensi mengalami kerugian dari makanan yang tidak terjual.
@@ -39,28 +35,28 @@ Replate mempertemukan merchant makanan dengan customer untuk menjual dan membeli
 - Menyediakan katalog produk surplus yang mudah diakses.
 - Membantu merchant memasang produk dan mengelola pesanan.
 - Menjaga stok dan total transaksi tercatat konsisten.
-- Menampilkan diskon otomatis dan ringkasan jumlah produk yang berhasil tersalurkan.
+- Menampilkan diskon otomatis dan ringkasan unit produk yang berhasil tersalurkan.
 
 ## Fitur MVP
 
 **Pengunjung**
-- Melihat landing page, katalog, dan detail produk.
+- Melihat katalog (halaman utama langsung mengarah ke katalog), filter kategori, dan detail produk.
 
 **Customer**
 - Registrasi, login, dan logout.
-- Membuat pesanan (wajib login).
+- Membuat pesanan (wajib login), satu produk per pesanan.
 - Melihat daftar dan detail pesanan miliknya.
 
 **Merchant**
 - Login dan logout (akun disiapkan melalui seeder).
-- CRUD produk miliknya (nama, deskripsi, harga normal, harga surplus, stok, tenggat pickup, kategori, foto opsional).
-- Melihat pesanan yang terkait dengan produknya.
+- CRUD produk miliknya (nama, deskripsi, kategori, harga normal, harga surplus, stok, batas pengambilan, status).
+- Melihat pesanan yang berisi produknya.
 - Mengonfirmasi, membatalkan, dan menyelesaikan pesanan.
-- Melihat **Impact Dashboard**: jumlah pesanan selesai dan jumlah unit produk tersalurkan.
+- Dashboard analitik dari data nyata: omzet, pesanan selesai, unit tersalurkan, produk terlaris, dan pesanan terbaru, dengan filter minggu, bulan, dan tahun.
 
 **Fitur tambahan**
 - **Diskon otomatis**: persentase dihitung di server dari harga normal dan harga surplus.
-- **Impact Dashboard**: hanya menghitung pesanan berstatus `completed`.
+- **Impact Dashboard**: jumlah unit tersalurkan, hanya dari pesanan berstatus `completed` milik merchant yang bersangkutan.
 
 ## Teknologi
 
@@ -75,15 +71,11 @@ Replate mempertemukan merchant makanan dengan customer untuk menjual dan membeli
 
 ## Persyaratan
 
-Pastikan sudah terpasang:
-
-- PHP **8.3 atau lebih baru** (Laravel 13 mendukung PHP 8.3 sampai 8.5)
+- PHP **8.3 atau lebih baru**
 - Composer
 - Node.js dan NPM
 - MySQL
 - Git
-
-Cek versi:
 
 ```bash
 php -v
@@ -98,11 +90,11 @@ git --version
 1. **Clone repository**
 
    ```bash
-   git clone https://github.com/USERNAME/replate.git
+   git clone https://github.com/Ridd-dsgn/replate.git
    cd replate
    ```
 
-   Ganti `USERNAME` dengan username GitHub pemilik repository.
+   Sesuaikan nama repository jika berbeda.
 
 2. **Install dependency PHP**
 
@@ -152,55 +144,47 @@ git --version
    php artisan migrate --seed
    ```
 
-   Seeder membuat kategori awal, akun merchant demo, akun customer demo, dan contoh produk.
+   Seeder membuat kategori, akun merchant dan customer demo, serta contoh produk.
 
-8. **Buat symbolic link untuk upload gambar**
-
-   ```bash
-   php artisan storage:link
-   ```
-
-9. **Build asset dan jalankan server**
+8. **Build asset dan jalankan server**
 
    ```bash
    npm run build
    php artisan serve
    ```
 
-   Untuk mode pengembangan, gunakan:
+   Untuk mode pengembangan: `composer run dev`.
 
-   ```bash
-   composer run dev
-   ```
-
-10. Buka `http://localhost:8000` di browser.
+9. Buka `http://localhost:8000`.
 
 > **Penting:** jangan commit file `.env`. Repository hanya berisi `.env.example`.
 
 ## Akun Demo
 
-Akun berikut dibuat oleh seeder dan **khusus untuk demo**. Jangan dipakai di lingkungan produksi.
+Akun berikut dibuat oleh seeder dan **khusus untuk demo**.
 
 | Role | Email | Password |
 |---|---|---|
-| Merchant | `merchant@replate.test` | `password` |
-| Customer | `customer@replate.test` | `password` |
+| Merchant 1 | `merchant@replate.test` | `password` |
+| Merchant 2 | `merchant2@replate.test` | `password` |
+| Customer 1 | `customer@replate.test` | `password` |
+| Customer 2 | `customer2@replate.test` | `password` |
 
-> Sesuaikan tabel ini dengan data aktual di `DatabaseSeeder` setelah seeder dibuat.
+Dua merchant disediakan untuk memperlihatkan bahwa setiap merchant hanya dapat mengelola produk dan pesanannya sendiri.
 
 Registrasi publik hanya membuat akun **customer**. Akun merchant hanya dibuat melalui seeder.
 
 ## Alur Aplikasi
 
 **Merchant**
-1. Login, lalu buka dashboard dan menu produk.
-2. Tambah produk surplus. Produk aktif muncul di katalog publik.
-3. Buka daftar pesanan masuk, lalu konfirmasi atau batalkan.
+1. Login, lalu masuk ke dashboard.
+2. Tambah produk surplus di menu Produk Saya. Produk aktif muncul di katalog.
+3. Buka Pesanan Masuk, lalu konfirmasi atau batalkan.
 4. Setelah customer mengambil dan membayar di tempat, tandai pesanan **selesai**.
 
 **Customer**
 1. Buka katalog dan detail produk.
-2. Tekan **Pesan** (jika belum login, diarahkan ke halaman login).
+2. Tekan **Pesan sekarang** (jika belum login, diarahkan ke login).
 3. Pilih jumlah dan kirim pesanan. Status awal `pending`, stok berkurang.
 4. Datang ke lokasi merchant, ambil produk, dan bayar langsung.
 
@@ -212,9 +196,7 @@ pending -> confirmed -> completed
    +-----------+--> cancelled
 ```
 
-Transisi yang sah hanya: `pending -> confirmed`, `pending -> cancelled`, `confirmed -> completed`, `confirmed -> cancelled`. Status `completed` dan `cancelled` bersifat final.
-
-Customer tidak memiliki tombol batal pada versi awal. Untuk membatalkan pesanan, customer menghubungi merchant.
+Transisi yang sah hanya: `pending -> confirmed`, `pending -> cancelled`, `confirmed -> completed`, `confirmed -> cancelled`. Status `completed` dan `cancelled` bersifat final. Customer tidak memiliki tombol batal; untuk membatalkan, customer menghubungi merchant.
 
 ## Aturan Bisnis Penting
 
@@ -226,17 +208,15 @@ Customer tidak memiliki tombol batal pada versi awal. Untuk membatalkan pesanan,
   ```
 
   Contoh: normal Rp20.000, surplus Rp12.000, diskon 40%.
-- Produk tampil di katalog hanya jika `active`, stok > 0, dan tenggat pickup belum lewat.
+- Produk tampil di katalog hanya jika `active`, stok > 0, dan batas pengambilan belum lewat.
 - Total pesanan dihitung server: `harga_surplus x jumlah`. Harga disimpan sebagai snapshot di `order_items`.
 - Satu pesanan hanya untuk satu produk.
 - Stok dikurangi saat pesanan dibuat dan dikembalikan **satu kali** jika pesanan dibatalkan.
 - Pembuatan pesanan dan perubahan status memakai DB transaction dengan `lockForUpdate()` agar aman dari race condition.
-- Produk yang sudah memiliki riwayat pesanan harus dinonaktifkan, tidak boleh dihapus.
-- Merchant hanya dapat mengelola produk dan pesanan miliknya; customer hanya dapat melihat pesanannya sendiri.
+- Produk yang sudah punya riwayat pesanan tidak boleh dihapus, hanya dinonaktifkan.
+- Merchant hanya dapat mengelola produk dan pesanan miliknya; customer hanya dapat melihat pesanannya sendiri (dijaga `ProductPolicy` dan `OrderPolicy`).
 
 ## Struktur Database
-
-Lima tabel inti:
 
 | Tabel | Fungsi |
 |---|---|
@@ -245,8 +225,6 @@ Lima tabel inti:
 | `products` | Produk surplus milik merchant |
 | `orders` | Transaksi customer |
 | `order_items` | Rincian produk dan snapshot harga |
-
-Relasi:
 
 ```
 User (merchant) 1 --- many Product
@@ -258,36 +236,32 @@ Product         1 --- many OrderItem
 
 ## Pengujian
 
-Jalankan seluruh test:
-
 ```bash
 php artisan test
 ```
 
-Skenario utama yang diuji:
+Test berjalan di SQLite in-memory, sehingga database aplikasi tidak tersentuh. Hasil terakhir: **9 test lulus (25 assertion)**.
 
-- Registrasi customer dan penolakan field `role` dari input pengguna.
-- Customer tidak dapat mengakses route merchant.
-- Merchant membuat produk valid; harga surplus lebih tinggi dari normal ditolak.
-- Merchant tidak dapat mengubah produk atau memproses pesanan milik merchant lain.
-- Pesan tanpa login dialihkan ke login.
-- Pesan dengan stok tersedia mengurangi stok; pesan melebihi stok ditolak.
-- Konfirmasi, penyelesaian, dan pembatalan pesanan; stok kembali tepat satu kali.
-- Pesanan `completed` tidak dapat dibatalkan.
-- Produk dengan riwayat pesanan tidak dapat dihapus.
-- Impact Dashboard hanya menghitung pesanan `completed` milik merchant bersangkutan.
+Skenario yang diuji:
+
+- Pesan mengurangi stok dan membuat order `pending`.
+- Pesan melebihi stok ditolak, stok tetap.
+- Cancel dua kali berurutan, stok kembali hanya sekali.
+- Customer tidak dapat membuka route merchant.
+- Merchant lain tidak dapat memproses order merchant ini.
+- Dashboard hanya menghitung order `completed` milik merchant bersangkutan.
+- Beranda mengarah ke katalog dan katalog dapat dibuka tamu.
+
+Catatan: karena test berjalan di SQLite, `lockForUpdate()` tidak diuji secara paralel. Perilaku dua tab (batal dua kali) diuji manual di MySQL.
 
 ## Screenshot
 
-> Tambahkan screenshot setelah aplikasi selesai. Simpan gambar di folder `docs/screenshots/`.
-
 | Halaman | Screenshot |
 |---|---|
-| Halaman utama | `![Halaman utama](docs/screenshots/home.png)` |
-| Katalog | `![Katalog](docs/screenshots/catalog.png)` |
-| Detail produk | `![Detail produk](docs/screenshots/product-detail.png)` |
-| Dashboard merchant | `![Dashboard merchant](docs/screenshots/merchant-dashboard.png)` |
-| Daftar pesanan | `![Pesanan](docs/screenshots/orders.png)` |
+| Katalog | ![Katalog](docs/screenshots/catalog.png) |
+| Detail produk | ![Detail produk](docs/screenshots/product-detail.png) |
+| Dashboard merchant | ![Dashboard merchant](docs/screenshots/merchant-dashboard.png) |
+| Pesanan masuk | ![Pesanan masuk](docs/screenshots/orders.png) |
 
 ## Batasan MVP
 
@@ -295,9 +269,10 @@ Skenario utama yang diuji:
 - Customer mengambil sendiri; tidak ada kurir, ongkir, peta, atau GPS.
 - Tidak ada role admin; akun merchant dan kategori dibuat lewat seeder.
 - Customer tidak dapat membatalkan pesanan sendiri.
-- Tidak ada job otomatis: pesanan yang melewati tenggat pickup dibatalkan manual oleh merchant.
-- Impact Dashboard hanya menampilkan jumlah pesanan selesai dan unit tersalurkan; tidak ada klaim berat sampah atau emisi karbon.
-- Tidak ada chat, review, kupon, notifikasi, AI, atau aplikasi mobile.
+- Tidak ada job otomatis: pesanan yang melewati batas pengambilan dibatalkan manual oleh merchant.
+- Belum ada upload foto produk; kartu produk menampilkan huruf awal nama produk.
+- Dashboard tidak mengklaim berat makanan atau dampak lingkungan; hanya jumlah unit dan pesanan selesai.
+- Tidak ada chat, review, kupon, notifikasi, atau aplikasi mobile.
 
 ## Rencana Pengembangan
 
@@ -306,10 +281,10 @@ Skenario utama yang diuji:
 | Bayar langsung saat pickup | Integrasi QRIS/payment gateway |
 | Customer mengambil sendiri | Integrasi kurir dan delivery |
 | Katalog sederhana | Peta, lokasi, filter jarak |
-| Status pesanan dasar | Tombol batal customer, pembatalan otomatis, notifikasi, riwayat lengkap |
+| Tanpa foto produk | Upload foto dengan Laravel Storage |
+| Status pesanan dasar | Tombol batal customer, pembatalan otomatis, notifikasi |
 | Impact berupa jumlah unit | Pengukuran berat dan dampak lingkungan dengan metode tervalidasi |
 | Tanpa panel admin | Panel admin, pendaftaran merchant, manajemen kategori |
-| Tanpa prediksi | Analitik dan prediksi surplus |
 | Web responsive | PWA atau aplikasi mobile |
 
 ## Catatan Keamanan Pangan
@@ -318,4 +293,4 @@ Kelayakan pangan tetap menjadi tanggung jawab merchant. Produk tidak boleh melew
 
 ---
 
-Dibuat sebagai proyek MVP: **Replate - Rancang Bangun Aplikasi Web Pengelolaan dan Penjualan Makanan Surplus Berbasis Laravel 13**.
+Dibuat sebagai proyek MVP: **Replate - Aplikasi Web Penjualan Makanan Surplus Berbasis Laravel 13**.

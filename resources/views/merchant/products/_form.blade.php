@@ -56,6 +56,25 @@
         </div>
     </div>
 
+            <div>
+            <label for="image" class="form-label">Foto produk (opsional)</label>
+
+            @if (isset($product) && $product->image)
+                <img src="{{ asset('storage/'.$product->image) }}" alt="{{ $product->name }}" class="mt-2 h-32 w-32 rounded-xl object-cover ring-1 ring-stone-200">
+                <label class="mt-2 flex items-center gap-2 text-sm text-stone-600">
+                    <input type="checkbox" name="remove_image" value="1" class="rounded border-stone-300 text-emerald-700 focus:ring-emerald-600">
+                    Hapus foto saat ini
+                </label>
+            @endif
+
+            <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp"
+                   class="mt-2 block w-full text-sm text-stone-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-emerald-700 hover:file:bg-emerald-100">
+            <p class="mt-1 text-xs text-stone-500">JPG, PNG, atau WEBP, maksimal 2 MB. Memilih file baru akan mengganti foto lama.</p>
+            @error('image')
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
+
     <div>
         <label for="status" class="form-label">Status</label>
         <select id="status" name="status" required class="{{ $input }}">
