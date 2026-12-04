@@ -170,7 +170,7 @@ class OrderFlowTest extends TestCase
         $this->actingAs($merchantA)
             ->get('/merchant/dashboard')
             ->assertOk()
-            ->assertViewHas('unitsSaved', 3)
-            ->assertViewHas('completedOrders', 1);
+            ->assertViewHas('unitsSold', 3)
+            ->assertViewHas('orders', 1);
     }
 }

@@ -1,36 +1,33 @@
-@props(['product'])
-
-@php $low = $product->stock <= 3; @endphp
-
-<a href="{{ route('products.show', $product) }}"
-   class="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-    <div class="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br from-emerald-50 to-stone-100">
-        @if ($product->image)
-            <img src="{{ asset('storage/'.$product->image) }}" alt="{{ $product->name }}" class="h-full w-full object-cover transition group-hover:scale-105">
-        @else
-            <span class="text-5xl font-semibold text-emerald-300" aria-hidden="true">{{ mb_strtoupper(mb_substr($product->name, 0, 1)) }}</span>
-        @endif
-
-        <span class="absolute left-3 top-3 rounded-full bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white shadow-sm">
-            -{{ $product->discount_percent }}%
-        </span>
-        <span class="absolute right-3 top-3 rounded-full px-2.5 py-1 text-xs font-medium shadow-sm {{ $low ? 'bg-amber-100 text-amber-800' : 'bg-white/90 text-stone-700' }}">
-            Sisa {{ $product->stock }}
-        </span>
+@php
+    $low = $product->stock <= 3;
+    $foodPhotos = [
+        'Roti Tawar Gandum' => 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80',
+        'Croissant Cokelat' => 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80',
+        'Nasi Ayam Bakar Komplit' => 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80',
+        'Es Teh Manis Botol 500 ml' => 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=80',
+        'Keripik Singkong Pedas' => 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=80',
+        'Salad Buah Segar' => 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80',
+    ];
+    $fallbackPhoto = $foodPhotos[$product->name] ?? 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80';
+@endphp
+<a href="{{ route('products.show', $product) }}" class="product-card group">
+    <div class="product-image">
+        <img src="{{ $product->image ? asset('storage/'.$product->image) : $fallbackPhoto }}" alt="{{ $product->name }}" loading="lazy">
+        <span class="discount-pill">Hemat {{ $product->discount_percent }}%</span>
+        <span class="stock-pill">{{ $low ? 'Hampir habis' : 'Sisa '.$product->stock }}</span>
+        <span class="product-image-arrow" aria-hidden="true">↗</span>
     </div>
-
-    <div class="flex flex-1 flex-col p-4">
-        <p class="text-xs font-medium uppercase tracking-wide text-emerald-700">{{ $product->category->name }}</p>
-        <h3 class="mt-1 line-clamp-2 min-h-[3rem] text-base font-semibold text-stone-900 group-hover:text-emerald-800">{{ $product->name }}</h3>
-        <p class="mt-0.5 text-sm text-stone-500">{{ $product->merchant->name }}</p>
-
-        <div class="mt-3 flex items-baseline gap-2">
-            <span class="text-lg font-semibold text-stone-900">{{ $product->surplus_price_formatted }}</span>
-            <span class="text-sm text-stone-400 line-through">{{ $product->normal_price_formatted }}</span>
+    <div class="product-body">
+        <p class="product-category">{{ $product->category->name }}</p>
+        <h3 class="product-name">{{ $product->name }}</h3>
+        <p class="product-merchant">{{ $product->merchant->name }}</p>
+        <div class="product-price">
+            <strong>{{ $product->surplus_price_formatted }}</strong>
+            <del>{{ $product->normal_price_formatted }}</del>
         </div>
-
-        <div class="mt-auto border-t border-stone-100 pt-3 text-xs text-stone-500">
-            Ambil: {{ $product->pickup_deadline_diff }}
+        <div class="product-meta flex items-center justify-between gap-2">
+            <span>Pickup sebelum {{ $product->pickup_deadline_diff }}</span>
+            <span class="font-semibold text-emerald-700 transition group-hover:translate-x-1">Lihat detail →</span>
         </div>
     </div>
 </a>

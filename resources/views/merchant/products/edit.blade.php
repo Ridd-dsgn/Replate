@@ -3,8 +3,13 @@
 @section('title', 'Edit Produk')
 
 @section('content')
-    <h1 class="mb-6 text-3xl font-semibold tracking-tight text-stone-900">Edit produk</h1>
-    <form method="POST" action="{{ route('merchant.products.update', $product) }}" class="max-w-2xl rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+    <div class="mb-7">
+        <a href="{{ route('merchant.products.index') }}" class="text-sm font-semibold text-emerald-800 hover:text-emerald-600">← Kembali ke produk</a>
+        <p class="section-kicker mt-6">Inventory management</p>
+        <h1 class="page-title mt-2">Edit produk</h1>
+        <p class="page-subtitle">Perbarui informasi, harga, stok, dan status produk.</p>
+    </div>
+    <form method="POST" action="{{ route('merchant.products.update', $product) }}" class="panel max-w-3xl p-5 sm:p-8">
         @csrf
         @method('PUT')
         @include('merchant.products._form')
