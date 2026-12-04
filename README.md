@@ -19,7 +19,6 @@ Replate mempertemukan merchant makanan dengan customer untuk menjual dan membeli
 - [Aturan Bisnis Penting](#aturan-bisnis-penting)
 - [Struktur Database](#struktur-database)
 - [Pengujian](#pengujian)
-- [Screenshot](#screenshot)
 - [Batasan MVP](#batasan-mvp)
 - [Rencana Pengembangan](#rencana-pengembangan)
 - [Catatan Keamanan Pangan](#catatan-keamanan-pangan)
@@ -259,15 +258,6 @@ Skenario yang diuji:
 - Beranda mengarah ke katalog dan katalog dapat dibuka tamu.
 
 Catatan: karena test berjalan di SQLite, `lockForUpdate()` tidak diuji secara paralel. Perilaku dua tab (batal dua kali) diuji manual di MySQL.
-
-## Screenshot
-
-| Halaman | Screenshot |
-|---|---|
-| Katalog | ![Katalog](docs/screenshots/catalog.png) |
-| Detail produk | ![Detail produk](docs/screenshots/product-detail.png) |
-| Dashboard merchant | ![Dashboard merchant](docs/screenshots/merchant-dashboard.png) |
-| Pesanan masuk | ![Pesanan masuk](docs/screenshots/orders.png) |
 
 ## Batasan MVP
 
