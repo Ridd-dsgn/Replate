@@ -21,10 +21,7 @@
 
 <header class="site-header sticky top-0 z-40 backdrop-blur-xl">
     <div class="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="{{ $logoUrl }}" class="flex shrink-0 items-center gap-3" aria-label="Replate beranda">
-            <span class="brand-mark">R</span>
-            <span class="brand-name">replate<span class="text-emerald-600">.</span></span>
-        </a>
+        <a href="{{ $logoUrl }}" class="text-2xl font-extrabold lowercase tracking-tighter text-emerald-950">replate<span class="text-emerald-500">.</span></a>
 
         <nav class="hidden items-center gap-1 lg:flex">
             @if (!$isMerchant)
